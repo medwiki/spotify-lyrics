@@ -1,0 +1,30 @@
+[package]
+name = "lyricpane"
+version = "1.5.0"
+edition = "2021"
+rust-version = "1.85"
+description = "An always-on-top synced lyrics window for Spotify on Windows"
+repository = "https://github.com/medwiki/spotify-lyrics"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+roxmltree = "0.20"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.61.3", features = [
+    "Media_Control", "Graphics_Imaging", "Storage_Streams", "Foundation", "Win32_System_WinRT",
+] }
+windows-sys = { version = "0.60.2", features = [
+    "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader",
+    "Win32_Networking_WinHttp", "Win32_UI_HiDpi", "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Shell", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
