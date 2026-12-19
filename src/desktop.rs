@@ -312,8 +312,11 @@ impl Ui {
             "LyricPane   •   {}\nRight-click for settings",
             self.status_tip
         ));
-        let count = (tip.len() - 1).min(data.szTip.len() - 1);
-        data.szTip[..count].copy_from_slice(&tip[..count]);
+        // NOTIFYICONDATAW is packed on x86. Only slice an aligned local copy.
+        let mut tooltip = data.szTip;
+        let count = (tip.len() - 1).min(tooltip.len() - 1);
+        tooltip[..count].copy_from_slice(&tip[..count]);
+        data.szTip = tooltip;
         self.tray = Shell_NotifyIconW(action, &data) != 0 && action != NIM_DELETE;
     }
     unsafe fn layer(&self, hwnd: HWND) {
